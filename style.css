@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Permanent+Marker&display=swap');
+
+/* Général */
+body {
+    background-color: #f2f2f2;
+    font-family: 'Permanent Marker', cursive;
+    color: #333;
+}
+
+/* Polices de titres */
+h1, .intro-title, .intro-subtitle {
+    font-family: 'Bangers', cursive;
+}
+
+/* Gestion des pages */
+.page {
+    display: none;
+    padding-top: 2rem;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Page d'accueil avec fond noir */
+#intro-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.intro-content {
+    text-align: center;
+    padding: 3rem;
+    background-color: transparent;
+}
+
+.intro-title {
+    font-size: 5rem;
+    color: #fff;
+    text-shadow: 6px 6px 0px #e30713;
+}
+
+.intro-subtitle {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2rem;
+    color: #fff;
+}
+
+.start-btn {
+    font-size: 1.5rem;
+    font-family: 'Bangers', cursive;
+    background-color: #e30713;
+    border: 3px solid #fff;
+    box-shadow: 4px 4px 0px #fff;
+}
+
+
+/* Style des panneaux de comic par défaut */
+.comic-panel {
+    border: 5px solid #000;
+    margin-bottom: 25px;
+    background-color: #fff;
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.8);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.comic-border {
+    border: 3px solid #000;
+}
+
+/* Styles spécifiques aux chapitres */
+#chapter-1 .comic-panel {
+    border: 5px solid #222;
+    background-color: #fff;
+    box-shadow: 8px 8px 0px #444;
+    transform: rotate(-1deg);
+}
+
+
+#chapter-2 .comic-panel {
+    border: 5px solid #000;
+    background-color: #f0f0f0;
+    box-shadow: 10px 10px 0px #444;
+}
+
+#chapter-3 .comic-panel {
+    border: 5px solid #000;
+    background-color: #f0f0f0;
+    box-shadow: 10px 10px 0px #444;
+    transform: skew(-2deg);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Bulles de dialogue */
+.speech-bubble {
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 20px;
+    padding: 10px 15px;
+    position: absolute;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.3em;
+    box-shadow: 4px 4px 0px #000;
+    white-space: nowrap;
+    opacity: 0;
+}
+
+.speech-bubble.top-left { top: 5%; left: 5%; transform: rotate(-5deg); }
+.speech-bubble.bottom-right { bottom: 5%; right: 5%; transform: rotate(5deg); }
+
+/* Cartes de personnages */
+.character-card {
+    border: 5px solid #000;
+    background-color: #fff;
+    padding: 15px;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.8);
+    text-align: center;
+    /* Règle pour aligner le contenu à l'intérieur de la carte */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.character-card h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+}
+
+/* Pour que les images des cartes des héros aient toutes la même hauteur */
+.character-card img {
+    height: 300px; /* Hauteur par défaut pour les grands écrans */
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Règle spécifique pour les appareils mobiles */
+@media (max-width: 768px) {
+    .character-card img {
+        height: 200px; /* Réduit la hauteur des images sur les petits écrans */
+    }
+}
+
+/* Style des boutons de navigation */
+.navigation-btns .btn {
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* Style spécifique du bouton Suivant */
+#next-btn {
+    background-color: #e30713; /* Rouge Spiderman */
+    color: #fff;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0px #000;
+}
+
+/* Style spécifique du bouton Précédent */
+#prev-btn {
+    background-color: #0000ff; /* Bleu Spiderman */
+    color: #fff;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0px #000;
+}
+
+/* Style des boutons au survol */
+#next-btn:hover, #prev-btn:hover {
+    transform: translate(-2px, -2px); /* Léger déplacement pour un effet de clic */
+    box-shadow: 6px 6px 0px #000;
+}
+
+/* Style des boutons désactivés */
+#next-btn:disabled, #prev-btn:disabled {
+    background-color: #888;
+    color: #555;
+    border-color: #555;
+    box-shadow: none; /* Retirer l'ombre */
+    transform: none; /* Annuler l'effet de survol */
+    cursor: not-allowed;
+}
+
+/* Bouton "Retour à l'accueil" */
+.return-to-intro-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    background-color: #000;
+    color: #fff;
+    border: 3px solid #fff;
+    box-shadow: 4px 4px 0px #fff;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.return-to-intro-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #fff;
+}
+
+.page {
+    padding-top: 6rem;
+}
